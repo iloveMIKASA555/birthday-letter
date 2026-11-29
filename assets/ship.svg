@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" role="img" aria-label="航行中的海贼船">
+  <defs>
+    <linearGradient id="sail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e7"/>
+      <stop offset=".55" stop-color="#f0dfba"/>
+      <stop offset="1" stop-color="#d7b881"/>
+    </linearGradient>
+    <linearGradient id="sailShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c6a36e" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#fff8e7" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b88852" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9b5833"/>
+      <stop offset=".52" stop-color="#6f341e"/>
+      <stop offset="1" stop-color="#3e1d15"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d77d"/>
+      <stop offset=".5" stop-color="#d7a542"/>
+      <stop offset="1" stop-color="#9c6424"/>
+    </linearGradient>
+    <radialGradient id="sunFace" cx=".4" cy=".35" r=".65">
+      <stop offset="0" stop-color="#fff2ae"/>
+      <stop offset=".62" stop-color="#efc34d"/>
+      <stop offset="1" stop-color="#c08024"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="wakeBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <g id="skull">
+      <path d="M0 4c-18-18-42-15-53 1-12 17-3 40 15 50-2 12 7 22 18 22 5 9 15 9 20 0 11 0 20-10 18-22 18-10 27-33 15-50C23-11-1-14-17 4Z" fill="#f4ecd8"/>
+      <path d="M-5 7c8-5 17 1 16 9-1 9-12 12-18 5-5-5-4-11 2-14Zm-25 2c6-3 12 1 11 7-1 7-9 9-13 4-3-4-2-8 2-11Zm51 1c-6-3-12 1-11 7 1 7 9 9 13 4 3-4 2-8-2-11Z" fill="#2c201c"/>
+      <path d="M-13 45h27l-4 11h-19Z" fill="#2c201c"/>
+      <path d="M-24 22c8 7 16 7 24 7s16 0 24-7" fill="none" stroke="#2c201c" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="strawHat">
+      <ellipse cx="0" cy="0" rx="48" ry="12" fill="#e8bf55"/>
+      <path d="M-29-4c1-22 11-33 29-33s27 12 29 33Z" fill="#f1d16d"/>
+      <path d="M-29-7h58" stroke="#b53b2f" stroke-width="8"/>
+    </g>
+    <g id="jollyRoger">
+      <use href="#skull" transform="scale(.9)"/>
+      <use href="#strawHat" transform="translate(0 -38) scale(.94)"/>
+      <path d="M-52 60 27 31M52 60 27 31" stroke="#f4ecd8" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-59 50 35 28M59 50 35 28" stroke="#f4ecd8" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- distant rigging -->
+  <g stroke="#57321f" stroke-linecap="round" opacity=".8">
+    <path d="M282 267 205 618M282 267 387 610M462 127 337 662M462 127 591 664M622 309 517 629M622 309 724 630" fill="none" stroke-width="3"/>
+    <path d="M205 618 387 610M337 662 591 664M517 629 724 630" fill="none" stroke-width="2" opacity=".45"/>
+  </g>
+
+  <!-- masts -->
+  <g fill="#5a2e1d" stroke="#391d14" stroke-width="4">
+    <path d="M274 245h15l13 407h-17Z"/>
+    <path d="M454 103h19l17 586h-24Z"/>
+    <path d="M614 285h14l14 364h-17Z"/>
+    <path d="M278 257h-20" stroke-width="5"/>
+  </g>
+
+  <!-- crow nests -->
+  <g>
+    <path d="M241 243c9-22 19-27 39-27h24c17 0 27 8 31 27-22 9-70 9-94 0Z" fill="#6e3b24" stroke="#3b1d14" stroke-width="4"/>
+    <path d="M423 121c8-20 18-25 34-25h25c15 0 24 7 29 25-22 8-66 8-88 0Z" fill="#6e3b24" stroke="#3b1d14" stroke-width="4"/>
+    <path d="M586 279c7-18 16-22 30-22h20c12 0 21 6 25 22-20 8-56 8-75 0Z" fill="#6e3b24" stroke="#3b1d14" stroke-width="4"/>
+  </g>
+
+  <!-- sails -->
+  <g stroke="#5f3d27" stroke-width="3" stroke-linejoin="round">
+    <path d="M191 347c25-65 97-76 154-52l-16 219c-49 20-105 10-141-32Z" fill="url(#sail)"/>
+    <path d="M191 347c25-65 97-76 154-52l-16 219c-49 20-105 10-141-32Z" fill="url(#sailShade)"/>
+    <path d="M222 295c-10 52-9 124 10 199M265 282c-5 64-1 142 16 207M309 284c3 55 9 124 26 170" fill="none" opacity=".35"/>
+
+    <path d="M309 276c39-90 157-106 250-73l5 261c-83 43-185 29-247-28Z" fill="url(#sail)"/>
+    <path d="M309 276c39-90 157-106 250-73l5 261c-83 43-185 29-247-28Z" fill="url(#sailShade)"/>
+    <path d="M361 211c-6 80-1 170 20 254M426 190c-7 91-2 187 15 271M495 191c-4 84 1 181 17 264" fill="none" opacity=".28"/>
+    <use href="#jollyRoger" transform="translate(441 344) scale(1.22)" opacity=".92"/>
+
+    <path d="M383 157c29-50 93-61 149-44l5 129c-55 28-116 18-151-13Z" fill="url(#sail)"/>
+    <path d="M383 157c29-50 93-61 149-44l5 129c-55 28-116 18-151-13Z" fill="url(#sailShade)"/>
+    <path d="M419 128c-2 43 2 86 12 124M473 118c-3 44 0 89 8 128" fill="none" opacity=".25"/>
+
+    <path d="M640 341c16-43 55-53 88-39l-3 182c-36 21-71 8-90-24Z" fill="url(#sail)"/>
+    <path d="M640 341c16-43 55-53 88-39l-3 182c-36 21-71 8-90-24Z" fill="url(#sailShade)"/>
+
+    <path d="M289 344c-22 68-17 168 15 237 17-18 22-53 20-93-2-55-11-107-35-144Z" fill="#f5e7c8"/>
+    <path d="M289 344c-22 68-17 168 15 237 17-18 22-53 20-93-2-55-11-107-35-144Z" fill="url(#sailShade)"/>
+  </g>
+
+  <!-- rigging across sails -->
+  <g fill="none" stroke="#5b3522" stroke-width="2" opacity=".55">
+    <path d="M266 363 487 576M290 432 492 586M235 542 444 620M448 237 626 544"/>
+    <path d="M192 520c38 35 92 49 146 30M336 546c61 38 147 47 228 3"/>
+  </g>
+
+  <!-- top flags -->
+  <g>
+    <path d="M464 103c9-84 58-89 97-66-33 13-59 33-73 66Z" fill="#2b2220" stroke="#4b2718" stroke-width="3"/>
+    <use href="#jollyRoger" transform="translate(521 50) scale(.28)"/>
+    <path d="M464 103V8M464 10l3-10" stroke="#4b2718" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- hull -->
+  <g>
+    <path d="M154 558c41 20 124 32 268 34 182 2 335-16 404-49l-21 89c-27 63-117 104-247 115-160 13-299-13-373-61l-46-51Z" fill="url(#hull)" stroke="#32170f" stroke-width="6"/>
+    <path d="M158 587c88 35 248 50 399 39 106-8 194-30 259-62l-7 26c-65 42-176 68-287 74-142 8-271-11-345-49Z" fill="#3d1b12"/>
+    <path d="M183 624c70 58 221 75 359 64 104-8 184-31 243-61" fill="none" stroke="#d1a059" stroke-width="6" opacity=".55"/>
+    <path d="M168 602c111 45 258 60 398 48 105-9 189-32 254-65" fill="none" stroke="#b23c2d" stroke-width="8"/>
+    <path d="M223 650c-7 19-7 34-1 48M289 660c-5 17-5 30-1 44M365 669c-4 15-4 28 0 40M452 671c-2 13-2 24 1 35M540 664c1 13 2 24 5 35M622 648c4 16 7 28 12 40" stroke="#2c140e" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <path d="M265 597c2 13 2 26 1 38M352 608c1 12 1 24 0 35M444 612c1 11 1 22 0 33M535 607c1 11 1 22 2 33M613 592c2 11 3 21 5 31" stroke="#1f0c08" stroke-width="4" opacity=".6"/>
+    <g fill="#1c2525" stroke="#d0a051" stroke-width="4">
+      <circle cx="300" cy="596" r="13"/><circle cx="390" cy="605" r="13"/><circle cx="482" cy="607" r="13"/><circle cx="572" cy="594" r="13"/>
+    </g>
+    <g fill="#f1d477" opacity=".6">
+      <circle cx="300" cy="594" r="4"/><circle cx="390" cy="603" r="4"/><circle cx="482" cy="605" r="4"/><circle cx="572" cy="592" r="4"/>
+    </g>
+  </g>
+
+  <!-- stern cabin -->
+  <g>
+    <path d="M638 512h117l21 66-150 15Z" fill="#744028" stroke="#35190f" stroke-width="5"/>
+    <path d="M654 525h56v31h-56ZM720 524h38v30h-38Z" fill="#f0c66c" stroke="#5c301a" stroke-width="4"/>
+    <path d="M638 512c34-31 88-31 126-18l-8 20h-118Z" fill="#ad3d2d" stroke="#4a2117" stroke-width="4"/>
+    <path d="M636 505c10-35 33-53 62-59 26-5 50 2 68 20l-12 38c-41-8-78-6-118 1Z" fill="#d7a247" stroke="#4b2817" stroke-width="5"/>
+    <path d="M671 459c10-27 35-26 42-6l-8 40h-34Z" fill="#8f3227"/>
+    <path d="M696 460c15 3 26 9 34 17" fill="none" stroke="#f2d88c" stroke-width="3"/>
+  </g>
+
+  <!-- bow + figurehead -->
+  <g>
+    <path d="M150 548c-30 18-58 45-73 79 38-6 73-18 105-39Z" fill="#6d3722" stroke="#30150e" stroke-width="5"/>
+    <g transform="translate(104 612)">
+      <circle r="37" fill="url(#sunFace)" stroke="#6d331a" stroke-width="5"/>
+      <path d="M-49-7-8-18l8 29-37 15-7-24Zm58 14 40 3-7 26-37 3-3-25Zm-31 47 5 45-25-4-3-41 23-3Z" fill="#e5b842" stroke="#7b451d" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="-12" cy="-8" r="5" fill="#4f2a1c"/><circle cx="13" cy="-6" r="5" fill="#4f2a1c"/>
+      <path d="M-18 11c10 14 27 14 38-1" fill="none" stroke="#4f2a1c" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path d="M230 539c38 12 90 21 155 26v57c-68-5-122-18-155-40Z" fill="#8d4d2e" stroke="#3a1b10" stroke-width="4"/>
+    <path d="M232 565c46 23 98 29 151 29" fill="none" stroke="#d4a55b" stroke-width="3" opacity=".7"/>
+  </g>
+
+  <!-- rails & ropes -->
+  <g fill="none" stroke="#4c2719" stroke-width="4" stroke-linecap="round">
+    <path d="M245 540c65-27 132-29 203-23M449 511c58-8 113-2 164 14"/>
+    <path d="M247 548v-18M291 543v-20M337 538v-20M383 535v-19M430 533v-19M475 529v-17M522 529v-18M572 532v-18M611 536v-18" stroke-width="3"/>
+  </g>
+
+  <!-- lanterns -->
+  <g>
+    <path d="M742 492v-25" stroke="#4a2517" stroke-width="3"/><circle cx="742" cy="497" r="10" fill="#f4c75f" stroke="#5f321b" stroke-width="3" filter="url(#soft)"/>
+    <path d="M232 488v-22" stroke="#4a2517" stroke-width="3"/><circle cx="232" cy="493" r="8" fill="#f4c75f" stroke="#5f321b" stroke-width="3"/>
+  </g>
+
+  <!-- wake -->
+  <g filter="url(#wakeBlur)" opacity=".85">
+    <path d="M117 726c74 28 187 43 324 45 158 3 299-16 394-52-84 57-222 84-381 85-166 1-276-25-337-78Z" fill="#f8f1dc" opacity=".55"/>
+    <path d="M70 747c79 24 152 35 227 39-66 22-163 14-227-39Zm650 16c68-11 112-23 151-38-21 31-79 46-151 38Z" fill="#edf7f6" opacity=".7"/>
+  </g>
+</svg>

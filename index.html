@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5f86">
+  <meta name="description" content="一封从伟大航路漂来的信，写给全宇宙最帅之人。">
+  <title>是谁已经19岁了啊～</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-locked intro-mode">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="global-vignette" aria-hidden="true"></div>
+
+  <!-- 固定海上世界：开场、信件与结尾共用同一片海 -->
+  <div class="world" id="world" aria-hidden="true">
+    <div class="sky sky-day"></div>
+    <div class="sky sky-dusk"></div>
+    <div class="sun"><span class="sun-core"></span><span class="sun-halo"></span></div>
+
+    <svg class="cloudscape" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="cloudBlur" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="1.6"/>
+        </filter>
+        <linearGradient id="cloudFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".92"/>
+          <stop offset=".7" stop-color="#f4fbff" stop-opacity=".72"/>
+          <stop offset="1" stop-color="#d6ecf5" stop-opacity=".25"/>
+        </linearGradient>
+        <g id="cloudShape">
+          <ellipse cx="40" cy="52" rx="44" ry="24"/>
+          <ellipse cx="94" cy="38" rx="55" ry="35"/>
+          <ellipse cx="151" cy="47" rx="65" ry="30"/>
+          <ellipse cx="211" cy="57" rx="52" ry="22"/>
+          <ellipse cx="116" cy="68" rx="91" ry="25"/>
+          <ellipse cx="268" cy="65" rx="35" ry="15"/>
+        </g>
+      </defs>
+      <g class="cloud-field" fill="url(#cloudFill)" filter="url(#cloudBlur)">
+        <g transform="translate(40 110) scale(1.15)"><g class="cloud-float cloud-a"><use href="#cloudShape"/></g></g>
+        <g transform="translate(490 58) scale(.78)"><g class="cloud-float cloud-b"><use href="#cloudShape"/></g></g>
+        <g transform="translate(1040 120) scale(1.4)"><g class="cloud-float cloud-c"><use href="#cloudShape"/></g></g>
+        <g transform="translate(1380 42) scale(.62)"><g class="cloud-float cloud-b"><use href="#cloudShape"/></g></g>
+        <g transform="translate(790 238) scale(.58)" opacity=".5"><g class="cloud-float cloud-c"><use href="#cloudShape"/></g></g>
+        <g transform="translate(-120 286) scale(.48)" opacity=".38"><g class="cloud-float cloud-a"><use href="#cloudShape"/></g></g>
+        <g transform="translate(1190 296) scale(.44)" opacity=".34"><g class="cloud-float cloud-b"><use href="#cloudShape"/></g></g>
+      </g>
+    </svg>
+
+    <div class="horizon-haze"></div>
+
+    <div class="distant-isles">
+      <svg viewBox="0 0 1600 180" preserveAspectRatio="none">
+        <path d="M0 145c70-18 120-45 170-44 56 0 87 29 139 31 53 2 76-33 137-31 57 1 87 36 145 33 50-3 72-29 125-27 47 2 65 24 108 22 45-1 73-23 122-18 48 5 75 31 126 29 44-2 71-25 118-23 52 2 83 31 136 29 45-2 77-24 124-20 26 2 45 9 60 17l-2 37H0Z" fill="#175f82" opacity=".22"/>
+      </svg>
+    </div>
+
+    <div class="world-ship" id="worldShip">
+      <img src="assets/ship.svg" alt="">
+      <span class="ship-reflection"></span>
+    </div>
+
+    <div class="gulls" aria-hidden="true">
+      <span class="gull gull-1"><svg viewBox="0 0 60 22"><path d="M2 13c9-11 18-10 27 1 9-11 19-12 29-1-10-3-18 1-29 6C18 14 11 10 2 13Z"/></svg></span>
+      <span class="gull gull-2"><svg viewBox="0 0 60 22"><path d="M2 13c9-11 18-10 27 1 9-11 19-12 29-1-10-3-18 1-29 6C18 14 11 10 2 13Z"/></svg></span>
+      <span class="gull gull-3"><svg viewBox="0 0 60 22"><path d="M2 13c9-11 18-10 27 1 9-11 19-12 29-1-10-3-18 1-29 6C18 14 11 10 2 13Z"/></svg></span>
+    </div>
+
+    <div class="sea">
+      <div class="sea-haze"></div>
+      <div class="wave wave-far"></div>
+      <div class="wave wave-mid"></div>
+      <div class="wave wave-near"></div>
+      <div class="sea-glitter"></div>
+      <div class="sun-path"></div>
+      <div class="sea-dusk"></div>
+      <div class="wave-foam wave-foam-a"></div>
+      <div class="wave-foam wave-foam-b"></div>
+    </div>
+
+    <div class="world-particles" id="worldParticles"></div>
+  </div>
+
+  <!-- 开场：来自大海的信 -->
+  <section class="intro" id="intro" aria-label="开场">
+    <div class="intro-topbar">
+      <p class="brand"><span>ONE PIECE</span><i></i> GRAND LINE LETTERS</p>
+      <button class="skip-btn" id="skipIntro" type="button">跳过开场</button>
+    </div>
+
+    <div class="intro-headline" id="introHeadline">
+      <p class="eyebrow">A LETTER FROM THE SEA</p>
+      <h1>生日快乐小汪同学～</h1>
+    </div>
+
+    <div class="envelope-scene" id="envelopeScene">
+      <div class="envelope-shadow"></div>
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="letter-peek">
+          <span class="peek-dear">Dear You,</span>
+          <span class="peek-line"></span>
+          <span class="peek-line short"></span>
+        </div>
+        <div class="envelope-pocket">
+          <span class="fold fold-left"></span>
+          <span class="fold fold-right"></span>
+          <span class="fold fold-bottom"></span>
+        </div>
+        <div class="envelope-flap">
+          <span class="flap-paper"></span>
+          <span class="flap-lining"></span>
+        </div>
+        <div class="wax-seal" id="waxSeal">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M50 4c9 6 15 13 20 14 7 1 13-2 18 4 5 7 2 13 7 19 5 7 14 9 11 18-3 8-10 11-10 19 0 9 4 15-3 21-6 5-14 4-21 9-7 5-12 13-21 10-8-3-12-10-20-12-9-2-16 0-21-7-4-7-1-14-5-21-5-7-13-11-10-20 3-8 11-11 12-19 1-9-2-15 5-20 7-5 14-2 21-7 5-3 8-6 7-8Z" fill="#9e3128"/>
+            <path d="M50 10c7 5 12 10 16 11 6 1 11-2 15 3 4 5 1 10 5 15 4 5 11 7 9 14-2 6-8 9-8 16 0 7 3 12-2 16-5 4-11 3-17 7-5 4-9 10-16 8-6-2-9-8-16-10-7-1-12 0-16-5-3-5-1-11-4-16-4-6-10-9-8-15 2-6 8-9 9-15 1-7-2-12 4-16 5-4 11-2 16-5 4-3 7-5 3-7Z" fill="#b94335" stroke="#74231d" stroke-width="2"/>
+            <circle cx="50" cy="42" r="15" fill="#f1dfba"/>
+            <path d="M39 46c2 6 7 9 11 9s9-3 11-9c-6 2-16 2-22 0Z" fill="#7a2a20"/>
+            <circle cx="43" cy="39" r="2.3" fill="#7a2a20"/><circle cx="57" cy="39" r="2.3" fill="#7a2a20"/>
+            <path d="M30 31c5-4 10-5 20-5s15 1 20 5" fill="none" stroke="#7a2a20" stroke-width="2"/>
+            <path d="M35 69 65 49M65 69 35 49" stroke="#f1dfba" stroke-width="5" stroke-linecap="round"/>
+            <path d="M31 65 69 53M69 65 31 53" stroke="#f1dfba" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="envelope-stamp">
+          <svg viewBox="0 0 86 104" aria-hidden="true">
+            <rect x="3" y="3" width="80" height="98" rx="2" fill="#efe0bf" stroke="#8b5b35" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M20 69c8-18 19-30 33-37 8 17 8 30-1 43" fill="none" stroke="#236d81" stroke-width="3"/>
+            <circle cx="55" cy="32" r="9" fill="#e7ba5f" stroke="#8c5d2d" stroke-width="2"/>
+            <path d="M43 32h24" stroke="#8c5d2d" stroke-width="2"/>
+            <path d="M11 80h64" stroke="#8b5b35" stroke-width="2"/>
+            <text x="43" y="91" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="1.5" fill="#6f462b">GRAND LINE</text>
+            <path d="M10 15h28M10 20h18" stroke="#9c724c" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="envelope-address">
+          <p>To · 全宇宙最帅的人</p>
+          <i class="postmark"></i>
+        </div>
+        <div class="envelope-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <div class="intro-cta" id="introCta">
+      <button class="open-letter-btn" id="openLetter" type="button" disabled>
+        <span class="btn-glow"></span>
+        <span class="btn-label">open！</span>
+        <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 2l7 6-7 6"/></svg>
+      </button>
+    </div>
+
+    <div class="intro-footer">
+      <span>EAST BLUE — GRAND LINE</span>
+      <span class="intro-coord">35° 41′ N · 139° 42′ E</span>
+    </div>
+
+    <div class="transition-sheet" id="transitionSheet" aria-hidden="true">
+      <div class="transition-sheet-inner">
+        <span>Dear You,</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 信件正文 -->
+  <main class="content" id="content">
+    <section class="letter-section" id="letterSection" aria-labelledby="letterTitle">
+      <div class="letter-scene">
+        <div class="paper-wrap" id="paperWrap">
+        <div class="scene-ornament ornament-flag" aria-hidden="true">
+          <span class="flag-mast"></span>
+          <span class="flag-cloth">
+            <svg viewBox="0 0 120 84">
+              <path d="M4 8h112v70c-24-9-37 5-56-2-19-6-34 4-56-1Z" fill="#24201f"/>
+              <g fill="#f1e2c3" transform="translate(60 44)">
+                <path d="M0-21c-12-12-27-8-30 5-2 10 5 18 13 22-1 7 5 12 12 12h10c7 0 13-5 12-12 8-4 15-12 13-22-3-13-18-17-30-5Z"/>
+                <ellipse cx="-7" cy="1" rx="3" ry="4" fill="#24201f"/><ellipse cx="7" cy="1" rx="3" ry="4" fill="#24201f"/>
+                <path d="M-6 10c4 3 8 3 12 0" fill="none" stroke="#24201f" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M-34-36c2-8 8-13 18-15 9-2 17 1 25 8-10 1-16 3-22 8-7-2-14-2-21-1Z" fill="#e4bb58"/>
+                <path d="M-34-36c15 2 33 2 43-7" fill="none" stroke="#a73b2e" stroke-width="5"/>
+                <path d="M-31 19 17 35M31 19-17 35" stroke="#f1e2c3" stroke-width="7" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </span>
+          <span class="flag-rope"></span>
+        </div>
+
+        <div class="scene-ornament ornament-compass" aria-hidden="true">
+          <svg viewBox="0 0 240 240">
+            <circle cx="120" cy="120" r="103" fill="none" stroke="#4d3726" stroke-width="1.4" opacity=".55" stroke-dasharray="1 7"/>
+            <circle cx="120" cy="120" r="88" fill="none" stroke="#4d3726" stroke-width="2" opacity=".45"/>
+            <circle cx="120" cy="120" r="72" fill="rgba(245,229,197,.2)" stroke="#4d3726" stroke-width="1.5" opacity=".55"/>
+            <g fill="#4b3524">
+              <text x="120" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3">N</text>
+              <text x="120" y="222" text-anchor="middle" font-family="Georgia, serif" font-size="12" letter-spacing="2" opacity=".7">S</text>
+              <text x="226" y="125" text-anchor="middle" font-family="Georgia, serif" font-size="12" opacity=".7">E</text>
+              <text x="14" y="125" text-anchor="middle" font-family="Georgia, serif" font-size="12" opacity=".7">W</text>
+            </g>
+            <path d="M120 42 134 105 198 120 134 135 120 198 106 135 42 120 106 105Z" fill="#6d4b2f" opacity=".88"/>
+            <path d="M120 42 120 120 42 120Z" fill="#2f6b5f" opacity=".8"/>
+            <path d="M120 198 120 120 198 120Z" fill="#9a5a39" opacity=".72"/>
+            <circle cx="120" cy="120" r="10" fill="#e9d5ae" stroke="#4b3524" stroke-width="2"/>
+            <circle cx="120" cy="120" r="3" fill="#4b3524"/>
+            <g stroke="#4d3726" stroke-width="1" opacity=".5">
+              <path d="M120 22v18M120 200v18M22 120h18M200 120h18"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="scene-ornament ornament-map" aria-hidden="true">
+          <svg viewBox="0 0 340 260">
+            <path d="M12 46c58-26 97 4 151-14 47-15 99-20 161 7" fill="none" stroke="#704d30" stroke-width="1.5" stroke-dasharray="4 7" opacity=".46"/>
+            <path d="M28 130c52 18 90-8 137 5 54 16 95-12 151 4" fill="none" stroke="#704d30" stroke-width="1.3" stroke-dasharray="2 8" opacity=".38"/>
+            <path d="M67 203c57-30 114 13 180-16" fill="none" stroke="#704d30" stroke-width="1.3" stroke-dasharray="3 6" opacity=".32"/>
+            <g fill="none" stroke="#704d30" opacity=".48">
+              <path d="M174 75c-9 22-1 43 20 49 20 6 37-7 38-26 1-20-17-32-37-29-8 1-16 3-21 6Z"/>
+              <path d="M190 86c11-10 27-9 34 4 6 12-1 26-14 29-13 3-24-7-25-18"/>
+              <path d="M222 114c6 15 18 24 36 27"/>
+            </g>
+            <g fill="#704d30" opacity=".45" font-family="Georgia, serif" font-size="9" font-style="italic">
+              <text x="44" y="56">CALM BELT</text>
+              <text x="242" y="72">GRAND LINE</text>
+              <text x="91" y="226">UNCHARTED SEA</text>
+            </g>
+            <path d="M160 60c22 40 20 91 5 133" fill="none" stroke="#9b5c35" stroke-width="2.5" stroke-dasharray="2 5" opacity=".6"/>
+            <g transform="translate(165 60)" fill="none" stroke="#9b5c35" stroke-width="1.6" opacity=".7">
+              <path d="M0-13 4-4 13 0 4 4 0 13-4 4-13 0-4-4Z"/>
+            </g>
+          </svg>
+        </div>
+
+          <article class="paper" id="paper" aria-labelledby="letterTitle">
+            <div class="paper-texture" aria-hidden="true"></div>
+            <div class="paper-stains" aria-hidden="true">
+              <i class="stain stain-1"></i><i class="stain stain-2"></i><i class="stain stain-3"></i>
+              <i class="stain stain-4"></i><i class="stain stain-5"></i>
+            </div>
+            <div class="paper-fold" aria-hidden="true"></div>
+            <div class="paper-watermark" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="36" r="19" fill="none" stroke="currentColor" stroke-width="3"/>
+                <path d="M31 45c-9-9-9-25 3-32 10-6 22-2 27 7M69 45c9-9 9-25-3-32-10-6-22-2-27 7" fill="none" stroke="currentColor" stroke-width="3"/>
+                <path d="M41 18h18M43 12l7-8 7 8" fill="none" stroke="currentColor" stroke-width="3"/>
+                <path d="M19 72 81 91M81 72 19 91" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <path d="M50 53v27" stroke="currentColor" stroke-width="3"/>
+                <path d="M39 61h22M37 71h26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="letter-content">
+              <figure class="zoro-photo photo-lift" aria-label="索隆的照片">
+                <span class="photo-tape tape-a" aria-hidden="true"></span>
+                <span class="photo-tape tape-b" aria-hidden="true"></span>
+                <img src="assets/zoro-photo.png" alt="站在蓝天下的索隆，绿色短发，穿墨绿色和服，肩后露出刀柄。">
+                <figcaption><span>RORONOA ZORO</span><small>PIRATE HUNTER · 剑士</small></figcaption>
+              </figure>
+
+              <header class="letter-header">
+                <p class="letter-kicker"><span></span> FROM THE GRAND LINE <span></span></p>
+                <p class="letter-dear">Dear You,</p>
+                <h2 class="letter-title" id="letterTitle" tabindex="-1">To 全宇宙最帅之人</h2>
+              </header>
+
+              <div class="letter-body" id="letterBody">
+                <p>生日快乐～～～19岁了哈哈，成年居然已经一年了（悲），现在每次干些事情都会感觉有点拘束，所谓成年人要有成年人的样子，还有红包也不能像以前那样收了，难受啊长大一点也不爽😭（不过这四年还是很爽的）</p>
+                <p>我去，最近不知道为什么，有时候会莫名其妙的烦，我舍友他们不是跟我一个班的（去年转到我们比较好的班去了，我因数学遗憾落选😑），然后就是，每次他们一出去，我就总感觉他们是不是去搞些什么我不知道的考试啊或者认证啥的，然后就觉得别人都这么忙我咋感觉没啥事一样的，然后就烦，就觉得是不是错过了一个机会，然后就会翻学习通翻班级通知翻半天，时间又给浪费了，不是啊我都大二了我怎么还有这种莫名其妙的关于学习的烧心啊，有时候就挺对自己无语的，然后更莫名其妙的就是这种时候还会延伸到其他方面，比如说会觉得远古时期的一次跟别人起矛盾是不是自己太隐忍了，超级无语但就是忍不住想（哎不过打场游戏其实就好了一大半，至少暂时，原来精神鸦片是这个道理嘻嘻）</p>
+                <p>看你之前给我讲你跟各种各样的人交流学习，真感觉你挺厉害的，我现在确实，哎，已经没啥社交能力了，上个学期我舍友彻底不跟我一起上课后好一段时间都是自己去上下课，还别说，现在我倒是喜欢自己走了，有别人在旁边倒觉得有点不自在🥲我去，之前上学的时候上厕所都要喊一堆人，完全反着的啊，就是没人一起走不行啊，感觉还是要拜分班后的20班所赐啊，那个时候其实就开始自己弄事情了（这个破班我是一点都不怀念好吧，除了几个跟我好的咯但其实他们也觉得这个班废🥲），现在大二倒也能跟好些人聊起来了（感觉主要还是他们比较能聊），而且他们很多我感觉性格也好，就是那种没啥算计，比较纯的感觉，里面蛮多人也比较上进的（有一个还是班长，一个还是学委），也因为认识这些人我跟他们参加了好几个我之前根本就不知道或者没打算搞的比赛，然后那个学委也给我分享了蛮多比较前沿或者主流的技术和思想吧，对我帮助蛮大的😋</p>
+                <p>饿啊我们组马上就要来新人了，我还要带他们学东西，但我自己都感觉没完全学明白！！！你有没有带小登的经验球球🙏</p>
+                <p>还有我发现每次我要出去玩就会有破事找我，去年寒假玩一半说要开会汇报进度，今年暑假一开始我们组一点声音都没有，我以为没啥事了出去玩，第二天就发消息说要写一个项目，搞得我整个7月一点进度都没有，这个学期本来想去珠海看航展，结果要考四级，想着考完下午去，我超结果第二天还有考试！！！我受不了了啊😭</p>
+                <p>你那个膏用了一下感觉效果还不错，感觉我的脸摸起来变顺滑一些了😋今年生日我也是彻底集齐了我上学的时候想要的所有游戏～算是完成了我小时候的一个梦想吧嘿嘿</p>
+                <p>yzy说他这次四级感觉又要坠机了，说的我也有点担心了🥲这个破学校真耽误我😠复习了快一个月结果告诉我我没抢到真服了，两次机会就这么窝囊的没了，现在要搞这个破四级我有些专业的考试也不能全力复习，啊啊啊气死我了湖南工业你活该是个臭破双非！！！！！还有我这俩学期参加了一个比赛，黑死我了，我去真打破了我对社会的美好幻想，那个负责比赛的臭老登，只选自己指导的和他们学院自己的作品，我们计算机就进了三！我去，这比赛叫数字媒体大赛，再怎么说也是偏计算机类的，演都不演了😠给我上了社会第一课了属于是</p>
+                <p>现在我们学计算机的参加很多这种交成品的比赛已经不咋看重代码了，他看设计，我去要我搞设计，搞飞机，坐着想一天好不容易想到一个，一搜发现一堆做过的😓我们学长要我们考虑一下考研，但我现在学的跟考研八杆子打不着啊，之前就是给我们说，“我们是主打毕业即就业的，不考研，我们组不愁找不到工作”，诈骗啊😭</p>
+                <p>嘿嘿刚发现我马原平时分及格了，我旷课四五节都能及格hhhh，话说你们现在课还多吗，我看我朋友有几个已经要起飞了嘎嘎</p>
+                <p>求线代不挂教程🙏数学大佬带我飞🙏</p>
+                <p>这次试一下赛博形式的吧，写了每次要寒假才能给你，反正这玩意存仓库了可以随时看，你要是愿意可以把这个作为你的博客，就像日记本一样的，你可以在这里写好玩的东西！</p>
+              </div>
+
+              <footer class="letter-signature">
+                <div class="signature-swords" aria-hidden="true">
+                  <svg viewBox="0 0 120 64">
+                    <g fill="none" stroke="currentColor" stroke-linecap="round">
+                      <path d="M8 49 62 10M19 53l56-42M34 55l47-37" stroke-width="2.2"/>
+                      <path d="M17 34 7 49M31 39l-9 15M45 42l-9 15" stroke-width="4"/>
+                    </g>
+                    <g fill="currentColor">
+                      <path d="m65 7 8-6 2 9Z"/><path d="m77 9 8-6 2 9Z"/><path d="m88 15 8-6 2 9Z"/>
+                    </g>
+                  </svg>
+                </div>
+                <p class="signature-line signature-from">from zry</p>
+              </footer>
+
+              <figure class="zoro-chibi chibi-sticker" aria-label="Q版索隆插画">
+                <div class="chibi-frame">
+                  <img src="assets/zoro-chibi.png" alt="Q版索隆趴在木桶上，眯眼大笑。">
+                  <span class="chibi-shine"></span>
+                </div>
+                <figcaption>“训练？先睡一觉再说。”</figcaption>
+              </figure>
+            </div>
+
+            <div class="paper-edge paper-edge-top" aria-hidden="true"></div>
+            <div class="paper-edge paper-edge-bottom" aria-hidden="true"></div>
+          </article>
+
+          <figure class="ship-postcard photo-lift" aria-label="海贼船插画">
+            <span class="postcard-tape" aria-hidden="true"></span>
+            <div class="postcard-image"><img src="assets/ship.svg" alt="扬起白帆的海贼船。"></div>
+            <figcaption>
+              <span>GOING FORWARD</span>
+              <small>下一站，仍然是自由。</small>
+            </figcaption>
+          </figure>
+
+          <aside class="letter-margin-note" aria-hidden="true">
+            <span>WIND</span><i></i><span>WAVES</span>
+          </aside>
+        </div>
+
+        <div class="scroll-cue" id="scrollCue">
+          <span>沿着航路继续读</span>
+          <i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结尾：驶向新的冒险 -->
+    <section class="ending-section" id="ending" aria-label="结尾">
+      <div class="ending-pin">
+        <div class="ending-silhouette" aria-hidden="true">
+          <img src="assets/zoro-silhouette.svg" alt="">
+        </div>
+
+        <div class="ending-messages">
+          <p class="ending-kicker"><span></span> BEYOND THE HORIZON <span></span></p>
+          <p class="ending-line ending-line-1">Work hard in silence.Let success be your noise.</p>
+          <div class="ending-divider"><i></i><span>☸</span><i></i></div>
+          <p class="ending-line ending-line-2">这是我喜欢的球队中的一员，<br>他得金球奖时说的话！！！</p>
+        </div>
+
+        <div class="ending-footer">
+          <div class="ending-signature">
+            <span>ONE PIECE</span>
+            <p>有些人，是无论航行多远，<br>都想再一起看一次日落的伙伴。</p>
+          </div>
+          <button class="replay-btn" id="replay" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></svg>
+            再读一遍
+          </button>
+        </div>
+
+        <div class="ending-quiet">THE END · AND A NEW BEGINNING</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="route-progress" id="routeProgress" aria-hidden="true">
+    <span class="route-label">GRAND LINE</span>
+    <div class="route-track"><i class="route-fill" id="routeFill"></i><span class="route-ship" id="routeShip">▲</span></div>
+    <span class="route-percent" id="routePercent">00</span>
+  </div>
+
+  <noscript>
+    <style>
+      body { overflow: auto !important; height: auto !important; }
+      .intro, .route-progress { display: none !important; }
+      .content { visibility: visible !important; opacity: 1 !important; }
+      .letter-body p,
+      .letter-signature,
+      .zoro-chibi,
+      .ending-kicker,
+      .ending-line-1,
+      .ending-line-2,
+      .ending-divider,
+      .ending-footer,
+      .ending-silhouette {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
